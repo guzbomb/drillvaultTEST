@@ -1,0 +1,896 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.3px Courier; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.3px Courier; -webkit-text-stroke: #000000; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;DrillVault • American Football Video Library&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;amp;family=Roboto+Mono:wght@400;500&amp;amp;display=swap');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--tw-color-primary: #10b981;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>* {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition-duration: 150ms;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.video-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.video-card:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(-4px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 20px 25px -5px rgb(16 185 129), 0 8px 10px -6px rgb(16 185 129);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.modal {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: modalPop 0.3s ease-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes modalPop {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>0% { opacity: 0; transform: scale(0.95); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>100% { opacity: 1; transform: scale(1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.gridiron-bg {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: linear-gradient(90deg, #052e16 0%, #14532d 100%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.player-container {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>aspect-ratio: 16 / 9;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="bg-zinc-950 text-white font-sans"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- NAVBAR --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;nav class="gridiron-bg border-b border-emerald-900 sticky top-0 z-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-screen-2xl mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="px-8 py-5 flex items-center justify-between"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Logo --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-x-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-inner"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-football text-white text-2xl rotate-12"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h1 class="text-3xl font-bold tracking-tighter"&gt;DrillVault&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-emerald-400 text-xs font-mono -mt-1"&gt;AMERICAN FOOTBALL DRILL LIBRARY&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Search --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex-1 max-w-xl mx-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div onclick="document.getElementById('search-input').focus()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                         </span>class="bg-zinc-900 border border-zinc-700 hover:border-emerald-500 rounded-3xl px-5 py-3 flex items-center gap-x-3 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-magnifying-glass text-emerald-400"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>id="search-input"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>type="text"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>placeholder="Search drills... QB footwork, tackling angles, agility ladders..."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>class="flex-1 bg-transparent outline-none text-white placeholder:text-zinc-400"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>onkeyup="if(event.key === 'Enter') filterVideos()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button onclick="filterVideos()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="text-xs font-medium bg-emerald-500 hover:bg-emerald-600 px-6 py-1 rounded-3xl flex items-center gap-x-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-search"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>SEARCH</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Right side controls --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-x-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div onclick="showUploadModal()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                         </span>class="flex items-center gap-x-2 bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-3xl font-semibold text-sm cursor-pointer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-cloud-upload-alt"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span&gt;UPLOAD DRILL VIDEO&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-x-2 bg-zinc-900 px-4 py-2 rounded-3xl border border-zinc-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="w-8 h-8 bg-emerald-500 rounded-2xl flex items-center justify-center text-xs font-bold"&gt;GZ&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm font-medium"&gt;Coach Guz&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-emerald-400 text-xs"&gt;High School Varsity • TX&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="toggleDarkMode()" class="w-10 h-10 flex items-center justify-center text-xl hover:bg-zinc-900 rounded-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-moon"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="logoutDemo()" class="flex items-center justify-center w-10 h-10 text-zinc-400 hover:text-white"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-sign-out-alt"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Secondary nav / tabs --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="px-8 pb-4 flex items-center gap-x-8 text-sm font-medium border-t border-emerald-900/50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a onclick="setActiveTab(0)" id="tab-0"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                   </span>class="tab-link flex items-center gap-x-2 px-5 py-2 border-b-2 border-transparent hover:text-emerald-400 active"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-layer-group"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>ALL DRILLS</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a onclick="setActiveTab(1)" id="tab-1"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                   </span>class="tab-link flex items-center gap-x-2 px-5 py-2 border-b-2 border-transparent hover:text-emerald-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-film"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>MY UPLOADED VIDEOS</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a onclick="setActiveTab(2)" id="tab-2"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                   </span>class="tab-link flex items-center gap-x-2 px-5 py-2 border-b-2 border-transparent hover:text-emerald-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-chart-bar"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>STATS &amp;amp; PROGRESS</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex-1"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="text-xs flex items-center gap-x-1 bg-emerald-900/30 text-emerald-300 px-4 h-9 rounded-3xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>87 VIDEOS IN LIBRARY • 14 NEW THIS WEEK</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="sort-select" onchange="filterVideos()" class="bg-zinc-900 border border-zinc-700 text-sm rounded-3xl px-5 py-2 outline-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="newest"&gt;Newest First&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="oldest"&gt;Oldest First&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="az"&gt;A–Z&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="flex max-w-screen-2xl mx-auto"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- SIDEBAR --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="w-72 bg-zinc-900 border-r border-zinc-800 min-h-[calc(100vh-73px)] py-6 px-4 flex-shrink-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="px-4 mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2 class="uppercase text-xs font-mono tracking-[1px] text-emerald-400 mb-3"&gt;Drill Categories&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('all')" id="cat-all" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1 active"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-infinity text-emerald-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;All Drills&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-all" class="ml-auto text-emerald-400 text-sm font-mono"&gt;87&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('QB')" id="cat-QB" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-chess-king text-amber-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Quarterback Drills&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-QB" class="ml-auto text-emerald-400 text-sm font-mono"&gt;18&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('RB')" id="cat-RB" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-running text-orange-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Running Back Drills&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-RB" class="ml-auto text-emerald-400 text-sm font-mono"&gt;12&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('WR')" id="cat-WR" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-hand-holding text-sky-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Wide Receiver / TE Drills&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-WR" class="ml-auto text-emerald-400 text-sm font-mono"&gt;14&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('OL')" id="cat-OL" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-shield-halved text-red-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Offensive Line&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-OL" class="ml-auto text-emerald-400 text-sm font-mono"&gt;9&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('DL')" id="cat-DL" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-shield-halved text-purple-400 w-5 rotate-180"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Defensive Line&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-DL" class="ml-auto text-emerald-400 text-sm font-mono"&gt;11&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('LB')" id="cat-LB" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-chess-knight text-indigo-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Linebacker Drills&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-LB" class="ml-auto text-emerald-400 text-sm font-mono"&gt;8&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('DB')" id="cat-DB" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-chess-rook text-cyan-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Defensive Backs&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-DB" class="ml-auto text-emerald-400 text-sm font-mono"&gt;10&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div onclick="filterByCategory('ST')" id="cat-ST" class="category-link flex items-center gap-x-3 px-5 py-4 hover:bg-emerald-950 rounded-3xl mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-trophy text-yellow-400 w-5"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="font-medium"&gt;Special Teams&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="count-ST" class="ml-auto text-emerald-400 text-sm font-mono"&gt;5&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="px-5 mt-8 pt-8 border-t border-zinc-800"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-xs font-medium uppercase mb-4 text-zinc-400"&gt;Quick Links&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-4 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" onclick="alert('📋 Drill notes would open here in a real app (PDF export, printable cards)')" class="flex items-center gap-x-3 hover:text-emerald-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-clipboard-list"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Printable Drill Cards</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" onclick="alert('📊 Progress tracking dashboard would be here')" class="flex items-center gap-x-3 hover:text-emerald-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-chart-line"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Team Progress Tracker</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" onclick="alert('🔗 Shareable team link would be generated')" class="flex items-center gap-x-3 hover:text-emerald-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-share-nodes"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Share with Assistant Coaches</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="absolute bottom-8 left-6 right-6 text-[10px] font-mono text-zinc-500 text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>DrillVault v1.0 • Built for Coach Guz&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Local storage • Videos persist in your browser</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- MAIN CONTENT --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="flex-1 p-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Welcome banner --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-8 mb-8 flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-4xl font-bold"&gt;Welcome back, Coach Guz 👋&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-emerald-100 mt-2 text-lg"&gt;Your American football drill video vault is ready.&lt;br&gt;Today’s focus: &lt;span class="font-semibold"&gt;Pocket presence + tackling angles&lt;/span&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="hidden md:flex items-center gap-x-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-5xl font-mono font-bold"&gt;14&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs uppercase tracking-widest"&gt;Videos watched this week&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="h-12 w-px bg-white/30"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-5xl font-mono font-bold"&gt;9&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs uppercase tracking-widest"&gt;Drills practiced&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="h-12 w-px bg-white/30"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showUploadModal()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>class="bg-white text-emerald-700 font-semibold px-10 py-4 rounded-3xl flex items-center gap-x-2 text-lg hover:scale-105"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-plus"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ADD NEW DRILL</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Video grid --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Populated by JavaScript --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="empty-state" class="hidden text-center py-20"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-film text-7xl text-emerald-300 mb-6"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-2xl font-medium"&gt;No videos found&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-zinc-400 mt-2"&gt;Try a different search or upload a new drill video&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onclick="showUploadModal()" class="mt-8 bg-emerald-500 px-8 py-4 rounded-3xl text-sm font-semibold flex items-center gap-x-2 mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-cloud-upload-alt"&gt;&lt;/i&gt; UPLOAD YOUR FIRST DRILL</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- VIDEO PLAYER MODAL --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div onclick="if(event.target.id === 'player-modal')hidePlayerModal()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>id="player-modal"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[9999] flex items-center justify-center p-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="modal max-w-5xl w-full bg-zinc-900 rounded-3xl overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center px-8 py-4 border-b border-zinc-800"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="modal-video-title" class="font-semibold text-xl"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-x-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div onclick="toggleFavorite()" id="favorite-btn" class="cursor-pointer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-star text-amber-400"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="hidePlayerModal()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>class="text-zinc-400 hover:text-white text-3xl leading-none"&gt;×&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="player-container" class="player-container bg-black flex items-center justify-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Video or iframe injected here by JS --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-x-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h4 class="uppercase text-xs font-mono mb-2 text-emerald-400"&gt;Drill Notes&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p id="modal-description" class="text-zinc-300 leading-relaxed"&gt;&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="mt-6 flex gap-x-2" id="modal-tags"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;!-- tags populated by JS --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="w-80"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-zinc-800 rounded-3xl p-5 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between mb-4"&gt;&lt;span class="text-zinc-400"&gt;Category&lt;/span&gt; &lt;span id="modal-category" class="font-medium"&gt;&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between mb-4"&gt;&lt;span class="text-zinc-400"&gt;Added&lt;/span&gt; &lt;span id="modal-date" class="font-medium"&gt;&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between mb-4"&gt;&lt;span class="text-zinc-400"&gt;Duration&lt;/span&gt; &lt;span id="modal-duration" class="font-medium"&gt;4:22&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between"&gt;&lt;span class="text-zinc-400"&gt;Plays&lt;/span&gt; &lt;span id="modal-plays" class="font-medium"&gt;231&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button onclick="alert('✅ Video added to your practice plan! (Demo)')"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="mt-6 w-full bg-emerald-500 hover:bg-emerald-600 text-white py-4 rounded-3xl text-sm font-semibold flex items-center justify-center gap-x-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-calendar"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>ADD TO NEXT PRACTICE PLAN</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- UPLOAD MODAL --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div onclick="if(event.target.id === 'upload-modal')hideUploadModal()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>id="upload-modal"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[9999] flex items-center justify-center p-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="modal w-full max-w-2xl bg-zinc-900 rounded-3xl p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-semibold mb-8 flex items-center gap-x-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="fa-solid fa-cloud-upload-alt text-emerald-400"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Upload New Drill Video</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;form id="upload-form" onsubmit="handleUpload(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-2 gap-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="col-span-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label class="text-xs uppercase font-medium text-zinc-400 block mb-1"&gt;Drill Title&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;input id="upload-title" type="text" required</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                               </span>class="w-full bg-white/10 border border-white/10 focus:border-emerald-400 rounded-3xl px-6 py-4 outline-none"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                               </span>placeholder="e.g. 3-Cone Agility + Ball Security Drill"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label class="text-xs uppercase font-medium text-zinc-400 block mb-1"&gt;Category&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;select id="upload-category" required class="w-full bg-white/10 border border-white/10 focus:border-emerald-400 rounded-3xl px-6 py-4 outline-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="QB"&gt;Quarterback Drills&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="RB"&gt;Running Back Drills&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="WR"&gt;Wide Receiver / TE Drills&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="OL"&gt;Offensive Line Drills&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="DL"&gt;Defensive Line Drills&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="LB"&gt;Linebacker Drills&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="DB"&gt;Defensive Back Drills&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="ST"&gt;Special Teams&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="AGILITY"&gt;Agility &amp;amp; Conditioning&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label class="text-xs uppercase font-medium text-zinc-400 block mb-1"&gt;Tags (comma separated)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;input id="upload-tags" type="text"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                               </span>class="w-full bg-white/10 border border-white/10 focus:border-emerald-400 rounded-3xl px-6 py-4 outline-none"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                               </span>placeholder="footwork, ball security, youth"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="col-span-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label class="text-xs uppercase font-medium text-zinc-400 block mb-2"&gt;Video Source&lt;/label&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex gap-x-4 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;label onclick="toggleSource(0)" id="source-youtube-label"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                   </span>class="source-tab flex-1 text-center py-4 bg-emerald-500 text-white rounded-3xl cursor-pointer flex items-center justify-center gap-x-2 font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-brands fa-youtube"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>YouTube Link (recommended)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;label onclick="toggleSource(1)" id="source-file-label"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                   </span>class="source-tab flex-1 text-center py-4 bg-white/10 hover:bg-white/20 rounded-3xl cursor-pointer flex items-center justify-center gap-x-2 font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-file-video"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Upload File from Device</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- YouTube input --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="youtube-input-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input id="upload-youtube" type="text"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                   </span>class="w-full bg-white/10 border border-white/10 focus:border-emerald-400 rounded-3xl px-6 py-4 outline-none"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                   </span>placeholder="https://youtube.com/watch?v=example or youtu.be/abc123"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-zinc-400 mt-2"&gt;Videos will be stored as embeds and work forever.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;!-- File input --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="file-input-group" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;input id="upload-file" type="file" accept="video/*"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                   </span>class="w-full bg-white/10 border border-white/10 focus:border-emerald-400 rounded-3xl px-6 py-4 outline-none file:mr-4 file:py-3 file:px-6 file:rounded-3xl file:border-0 file:bg-emerald-500 file:text-white"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-amber-400 mt-2"&gt;⚠️ File uploads are stored only in this browser session. For permanent storage, use YouTube or a cloud host.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="col-span-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;label class="text-xs uppercase font-medium text-zinc-400 block mb-1"&gt;Drill Description / Coaching Notes&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;textarea id="upload-desc" rows="4"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                  </span>class="w-full bg-white/10 border border-white/10 focus:border-emerald-400 rounded-3xl px-6 py-4 outline-none resize-none"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                  </span>placeholder="Key coaching points, equipment needed, age group, time to complete..."&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-x-4 mt-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button type="button" onclick="hideUploadModal()"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>class="flex-1 py-6 text-zinc-300 font-medium border border-white/10 rounded-3xl"&gt;CANCEL&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button type="submit"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>class="flex-1 py-6 bg-emerald-500 hover:bg-emerald-600 font-semibold rounded-3xl"&gt;UPLOAD TO DRILLVAULT&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Tailwind CDN initialization</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initTailwind() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>config(userConfig = {}) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>return {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>content: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>theme: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>extend: {},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>plugins: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>...userConfig,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>theme() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>return this.defaultTheme</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>defaultTheme: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>extend: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>fontFamily: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>mono: ['Roboto Mono', 'monospace']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Sample video data (YouTube embeds + a few demo entries)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let videosDB = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 1,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "10 Drills To Be A Great QB (2025)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "QB",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "wvIChMAKW74",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Elite quarterback training covering footwork, pocket presence, throwing mechanics and decision making. Perfect for high school and college QBs.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["QB", "footwork", "pocket", "throwing"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2026-03-15",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 1428</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "5 BEST QB Drills for Mechanics &amp; Footwork",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "QB",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "i4-_o8PD7U0",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Straight jacket drill, 3-step drop, off-platform throws and more. Great for developing clean mechanics.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["QB", "mechanics"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2025-12-10",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 874</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 3,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "6 Tackling Drills to Create a Tenacious Defense",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "LB",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "H36jeh62qLU",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Build fearless tacklers with these progressive contact drills. Safe and effective for youth to varsity.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["tackling", "defense", "contact"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2026-02-22",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 2319</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 4,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "18 Football Drills Every Player Needs!",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "AGILITY",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "mo5WKGsffC4",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Full workout with agility, reaction, ball handling and conditioning drills every football player should master.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["agility", "conditioning", "full team"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2026-01-08",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 4561</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 5,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "How To Practice Tackling In The Off Season",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "DL",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "896FvTSvO5U",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "No-pad tackling drills you can run anywhere. Focus on angles, leverage, and finish.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["tackling", "off-season"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2026-04-01",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 672</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 6,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Agility Drills | NFL Flag Football",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "DB",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "yAbzl95xOIk",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Speed and change-of-direction drills used by Saints youth development.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["agility", "flag", "youth"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2025-11-19",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 312</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 7,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Running Back 3-Cone + Ball Security Drill",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "RB",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "nAygjIE2Qgo",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "IMG Academy RB specific footwork and vision drill. Excellent for youth and high school backs.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["RB", "ball security"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2026-03-28",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 1456</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 8,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Every Day Drills – Footwork Fundamentals",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: "OL",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>youtubeId: "2VHvEShwVV8",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Daily offensive line footwork routine every lineman should do before practice.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: ["OL", "footwork", "daily"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: "2026-04-05",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>type: "youtube",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 289</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>]</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Local storage key</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const STORAGE_KEY = 'drillvault_videos'</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Current filter state</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentCategoryFilter = 'all'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentTab = 0 // 0 = all, 1 = my uploaded</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Load from localStorage or use default</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function loadVideos() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const saved = localStorage.getItem(STORAGE_KEY)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (saved) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const parsed = JSON.parse(saved)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Merge saved YouTube-style videos with defaults (avoid duplicates by ID)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>videosDB = [...videosDB, ...parsed.filter(v =&gt; !videosDB.find(d =&gt; d.id === v.id))]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Count categories for sidebar</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateCategoryCounts()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function saveVideos() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Only save YouTube-type or uploaded YouTube entries (file uploads are temporary)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const persistable = videosDB.filter(v =&gt; v.type === 'youtube')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(persistable))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateCategoryCounts() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const counts = { all: videosDB.length }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const cats = ['QB','RB','WR','OL','DL','LB','DB','ST','AGILITY']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cats.forEach(cat =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>counts[cat] = videosDB.filter(v =&gt; v.category === cat).length</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Update sidebar</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Object.keys(counts).forEach(key =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const el = document.getElementById('count-' + key)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (el) el.textContent = counts[key]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Render video grid</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function renderVideos(filteredVideos) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const container = document.getElementById('video-grid')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>container.innerHTML = ''</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (filteredVideos.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('empty-state').classList.remove('hidden')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('empty-state').classList.add('hidden')</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>filteredVideos.forEach(video =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const cardHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div onclick="playVideo(${video.id})" class="video-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden cursor-pointer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${video.type === 'youtube'<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>? `&lt;img src="https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg" class="w-full aspect-video object-cover"&gt;`<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>: `&lt;div class="w-full aspect-video bg-zinc-950 flex items-center justify-center"&gt;&lt;i class="fa-solid fa-video text-7xl text-emerald-400"&gt;&lt;/i&gt;&lt;/div&gt;`}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-3 right-3 bg-black/70 text-xs font-mono px-2 py-px rounded-2xl backdrop-blur"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>${video.type === 'youtube' ? '▶️ YT' : '📁'}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute bottom-3 left-3 bg-emerald-500 text-[10px] font-bold uppercase tracking-widest px-3 py-px rounded-3xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>${video.category}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-semibold line-clamp-2 leading-tight"&gt;${video.title}&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-zinc-400 mt-2 line-clamp-2"&gt;${video.description.substring(0, 110)}...&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-between text-[10px] mt-4 font-mono"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div&gt;${video.date}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-x-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-eye"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>${video.plays}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;`</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>container.innerHTML += cardHTML</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Filter videos</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function filterVideos() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const searchTerm = document.getElementById('search-input').value.toLowerCase().trim()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const sortMode = document.getElementById('sort-select').value</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let filtered = videosDB</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Tab filter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (currentTab === 1) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filtered = filtered.filter(v =&gt; v.type === 'local' || v.id &gt; 1000) // demo uploaded</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Category filter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (currentCategoryFilter !== 'all') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filtered = filtered.filter(v =&gt; v.category === currentCategoryFilter)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Search</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (searchTerm) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filtered = filtered.filter(v =&gt;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>v.title.toLowerCase().includes(searchTerm) ||</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>v.description.toLowerCase().includes(searchTerm) ||</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>v.tags.some(tag =&gt; tag.toLowerCase().includes(searchTerm))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Sort</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (sortMode === 'newest') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filtered.sort((a, b) =&gt; new Date(b.date) - new Date(a.date))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (sortMode === 'oldest') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filtered.sort((a, b) =&gt; new Date(a.date) - new Date(b.date))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (sortMode === 'az') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>filtered.sort((a, b) =&gt; a.title.localeCompare(b.title))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderVideos(filtered)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function filterByCategory(cat) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentCategoryFilter = cat</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Reset active styles</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.category-link').forEach(el =&gt; el.classList.remove('active', 'bg-emerald-950'))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (cat === 'all') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('cat-all').classList.add('active', 'bg-emerald-950')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const el = document.getElementById('cat-' + cat)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (el) el.classList.add('active', 'bg-emerald-950')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>filterVideos()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function setActiveTab(tab) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentTab = tab</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.tab-link').forEach((el, i) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (i === tab) el.classList.add('active', 'border-emerald-400', 'text-emerald-400')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>else el.classList.remove('active', 'border-emerald-400', 'text-emerald-400')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>filterVideos()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Play a video in modal</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function playVideo(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const video = videosDB.find(v =&gt; v.id === id)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!video) return</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('modal-video-title').innerHTML = video.title</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('modal-description').innerHTML = video.description</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('modal-category').textContent = video.category</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('modal-date').textContent = video.date</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('modal-plays').textContent = video.plays + ' plays'</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Tags</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tagsContainer = document.getElementById('modal-tags')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tagsContainer.innerHTML = video.tags.map(tag =&gt;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`&lt;span class="inline-block bg-emerald-900 text-emerald-300 text-xs font-medium px-4 py-1 rounded-3xl"&gt;${tag}&lt;/span&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>).join('')</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const playerHTML = video.type === 'youtube'<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>? `&lt;iframe width="100%" height="100%" src="https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&amp;rel=0" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"&gt;&lt;/iframe&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>: `&lt;video controls autoplay class="w-full h-full bg-black"&gt;&lt;source src="${video.localUrl}" type="video/mp4"&gt;&lt;/video&gt;`</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('player-container').innerHTML = playerHTML</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('player-modal').classList.remove('hidden')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('player-modal').classList.add('flex')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function hidePlayerModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('player-modal')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modal.classList.add('hidden')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modal.classList.remove('flex')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Stop video</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('player-container').innerHTML = ''</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Upload modal helpers</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function showUploadModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('upload-modal').classList.remove('hidden')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('upload-modal').classList.add('flex')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>toggleSource(0) // default to YouTube</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function hideUploadModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('upload-modal')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modal.classList.add('hidden')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modal.classList.remove('flex')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('upload-form').reset()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function toggleSource(mode) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 0 = youtube, 1 = file</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('youtube-input-group').classList.toggle('hidden', mode === 1)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('file-input-group').classList.toggle('hidden', mode === 0)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (mode === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('source-youtube-label').classList.add('bg-emerald-500', 'text-white')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('source-file-label').classList.remove('bg-emerald-500', 'text-white')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('source-file-label').classList.add('bg-emerald-500', 'text-white')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('source-youtube-label').classList.remove('bg-emerald-500', 'text-white')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Handle upload form</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function handleUpload(e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault()</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const title = document.getElementById('upload-title').value</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const category = document.getElementById('upload-category').value</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const desc = document.getElementById('upload-desc').value</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tagsStr = document.getElementById('upload-tags').value</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tags = tagsStr ? tagsStr.split(',').map(t =&gt; t.trim()) : ['new']</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Check which source is active</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const isYoutube = !document.getElementById('youtube-input-group').classList.contains('hidden')</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let newVideo = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: Date.now(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: title,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>category: category,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: desc || 'No description provided.',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tags: tags,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>date: new Date().toISOString().split('T')[0],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plays: 0</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (isYoutube) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let url = document.getElementById('upload-youtube').value.trim()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let youtubeId = extractYouTubeId(url)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (!youtubeId) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>alert("❌ Please enter a valid YouTube URL (youtube.com/watch?v=... or youtu.be/...)")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>return</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>newVideo.youtubeId = youtubeId</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>newVideo.type = 'youtube'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const fileInput = document.getElementById('upload-file')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (!fileInput.files || !fileInput.files[0]) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>alert("❌ Please select a video file")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>return</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const file = fileInput.files[0]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const objectUrl = URL.createObjectURL(file)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>newVideo.localUrl = objectUrl</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>newVideo.type = 'local'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>newVideo.title = title + ' (Local File)'</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Note: local files disappear on page refresh</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>console.log('%c📤 Local file uploaded (temporary)', 'color:#10b981')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Add to database</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>videosDB.unshift(newVideo)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>saveVideos()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateCategoryCounts()</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>hideUploadModal()</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Refresh grid</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>filterVideos()</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Toast</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showToast(`✅ ${title} added to DrillVault!`)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// If local file, remind user</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!isYoutube) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>alert('⚠️ This local video is only available in this browser session. Upload to YouTube (unlisted) for permanent storage.')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}, 1800)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Extract YouTube ID from URL</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function extractYouTubeId(url) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&amp;v=)([^#\&amp;\?]*).*/</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const match = url.match(regExp)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return (match &amp;&amp; match[2].length === 11) ? match[2] : null</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function toggleFavorite() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const star = document.querySelector('#favorite-btn i')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (star.classList.contains('fa-star')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>star.classList.remove('fa-star')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>star.classList.add('fa-star-half-stroke')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>showToast('⭐ Added to favorites!')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>star.classList.add('fa-star')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>star.classList.remove('fa-star-half-stroke')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function showToast(message) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const toast = document.createElement('div')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>toast.style.cssText = 'position:fixed; bottom:24px; right:24px; background:#10b981; color:white; padding:16px 24px; border-radius:9999px; box-shadow:0 10px 15px -3px rgb(16 185 129); display:flex; align-items:center; gap:12px; z-index:99999;'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>toast.innerHTML = `&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt; ${message}`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.body.appendChild(toast)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>toast.style.transform = 'translateY(100px)'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>toast.style.opacity = '0'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; toast.remove(), 300)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 2800)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function toggleDarkMode() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Demo only – already dark</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>showToast('🌙 Dark mode is already enabled!')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function logoutDemo() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (confirm('Demo logout? All progress is saved in browser storage.')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>localStorage.removeItem(STORAGE_KEY)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location.reload()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Initialize everything</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initializeApp() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>initTailwind()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadVideos()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>filterVideos()</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>console.log('%c🚀 DrillVault ready for Coach Guz! Upload your American football drill videos and organize your practice library.', 'color:#10b981; font-size:13px')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>console.log('✅ YouTube videos persist across sessions\n✅ Local file uploads work in this session only')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Start the app</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.onload = initializeApp</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+</body>
+</html>
